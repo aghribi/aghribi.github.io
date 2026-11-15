@@ -1,4 +1,9 @@
 # Talks not on CERN Indico. Each needs a public URL (event page or slides); it must resolve.
+- date: 2026-11-16
+  title: "The ARTIFACT network: strategy and actions"
+  event: ML@IN2P3/IRFU workshop
+  location: LPSC Grenoble
+  url: https://indico.in2p3.fr/event/40347/contributions/180720/
 - date: 2026-10-12
   title: AI for particle accelerators introductory lecture
   event: AISSAI'26 Hackathon on AI for Particle Accelerators

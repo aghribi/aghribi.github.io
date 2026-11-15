@@ -5,6 +5,13 @@
   url: https://aghribi1-presentation-20230911-artifact.docs.cern.ch/twinrise/20261118_ai4ri_cluster_event/
   confirmed_by: https://aghribi1-presentation-20230911-artifact.docs.cern.ch/twinrise/20261118_ai4ri_cluster_event/
   slides: https://aghribi1-presentation-20230911-artifact.docs.cern.ch/twinrise/20261118_ai4ri_cluster_event/
+- date: '2026-11-16'
+  title: 'The ARTIFACT network: strategy and actions'
+  event: ML@IN2P3/IRFU workshop
+  location: LPSC Grenoble
+  url: https://indico.in2p3.fr/event/40347/contributions/180720/
+  confirmed_by: https://indico.in2p3.fr/event/40347/contributions/180720/
+  slides: https://aghribi1-presentation-20230911-artifact.docs.cern.ch/artifact/20261116_mlin2p3/
 - date: '2026-11-04'
   title: WP2 - GreenBeam
   event: Start of the Action and Onboarding
