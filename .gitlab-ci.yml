@@ -1,6 +1,16 @@
+# Koda runners only accept images from bin.koda.cnrs.fr/docker-ci,
+# which has no Quarto image: install the release .deb instead.
 pages:
-  image: ghcr.io/quarto-dev/quarto:1.7.31
+  image: bin.koda.cnrs.fr/docker-ci/python:3.12
+  variables:
+    QUARTO_VERSION: "1.7.31"
   script:
+    - base=https://github.com/quarto-dev/quarto-cli/releases/download
+    - deb=quarto-${QUARTO_VERSION}-linux-amd64.deb
+    - curl -fsSLO "$base/v${QUARTO_VERSION}/$deb"
+    - curl -fsSLO "$base/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-checksums.txt"
+    - grep " $deb\$" quarto-${QUARTO_VERSION}-checksums.txt | sha256sum -c -
+    - dpkg -i "$deb"
     - quarto render
   pages:
     publish: _site
