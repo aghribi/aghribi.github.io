@@ -1,3 +1,10 @@
+- date: '2026-11-27'
+  title: Who inflated the gain? The AISSAI'26 accelerator data hackathon
+  event: AI for Meta Science
+  location: Institut Pascal, Orsay
+  url: https://indico.ijclab.in2p3.fr/event/11640/contributions/44245/
+  confirmed_by: https://indico.ijclab.in2p3.fr/event/11640/contributions/44245/
+  slides: https://aghribi1-presentation-20230911-artifact.docs.cern.ch/artifact/20261127_ai4metascience/
 - date: '2026-11-18'
   title: 'TwinRISE: digital twins, trustworthy AI, federated learning'
   event: AI4RI Horizon Europe Cluster Event

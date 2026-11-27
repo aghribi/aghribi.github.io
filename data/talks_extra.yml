@@ -1,4 +1,9 @@
 # Talks not on CERN Indico. Each needs a public URL (event page or slides); it must resolve.
+- date: 2026-11-27
+  title: "Who inflated the gain? The AISSAI'26 accelerator data hackathon"
+  event: AI for Meta Science
+  location: Institut Pascal, Orsay
+  url: https://indico.ijclab.in2p3.fr/event/11640/contributions/44245/
 - date: 2026-11-16
   title: "The ARTIFACT network: strategy and actions"
   event: ML@IN2P3/IRFU workshop
