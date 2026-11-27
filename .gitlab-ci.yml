@@ -1,0 +1,8 @@
+pages:
+  image: ghcr.io/quarto-dev/quarto:1.7.31
+  script:
+    - quarto render
+  pages:
+    publish: _site
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

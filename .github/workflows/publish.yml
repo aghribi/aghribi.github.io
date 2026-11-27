@@ -27,3 +27,13 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      KODA_REPO: src.koda.cnrs.fr/adnan.ghribi.5/aghribi.git
+      KODA_TOKEN: ${{ secrets.KODA_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git push "https://oauth2:${KODA_TOKEN}@${KODA_REPO}" HEAD:main
