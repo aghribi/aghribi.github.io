@@ -291,6 +291,7 @@ def publications():
         if r.get("doi") in excluded or r.get("inspire") in excluded:
             continue
         cat = "collaboration" if r["author_count"] > CONFIG["collaboration_min_authors"] else r["type"]
+        cat = CONFIG.get("publications_category", {}).get(r.get("doi"), cat)
         out.append({"title": r["title"], "authors": fmt_authors(r["author_names"]), "venue": r["venue"],
                     "year": r["year"], "category": cat, "collaboration": r["collaboration"] or None,
                     "doi": r.get("doi"), "arxiv": r.get("arxiv"), "inspire": r.get("inspire"),

@@ -11,3 +11,5 @@ collaboration_min_authors: 30          # above this, a paper is listed under col
 publications_exclude:                  # DOI or INSPIRE URL
   - https://inspirehep.net/literature/2647823   # arXiv twin of the IPAC 2023 tolerances paper, title typo defeats the merge
   - https://inspirehep.net/literature/1842918   # arXiv:2101.10768, earlier version of the Cryogenics 2022 thermoacoustics paper
+publications_category:                 # DOI: category, overrides the author-count rule
+  10.1007/s41781-026-00198-z: journal  # ARTIFACT Network, first-author paper with 48 co-authors
