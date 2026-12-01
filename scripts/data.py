@@ -126,7 +126,7 @@ BIB_TYPES = {"article": "journal", "inproceedings": "conference", "proceedings":
 
 def inspire_records():
     fields = ("titles.title,authors.full_name,author_count,dois.value,arxiv_eprints.value,publication_info,"
-              "document_type,earliest_date,control_number,collaborations.value")
+              "document_type,earliest_date,imprints,preprint_date,control_number,collaborations.value")
     q = urllib.parse.quote(f"a {CONFIG['inspire_bai']}")
     hits = get(f"https://inspirehep.net/api/literature?q={q}&size=500&fields={fields}")["hits"]["hits"]
     out = []
@@ -148,6 +148,7 @@ def inspire_records():
             "collaboration": ", ".join(c["value"] for c in m.get("collaborations", [])),
             "venue": venue or jacow_venue(doi) or (f"arXiv:{arxiv}" if arxiv else ""),
             "year": int(year) if year else None,
+            "published": (m.get("imprints") or [{}])[0].get("date") or m.get("preprint_date") or m.get("earliest_date"),
             "doi": doi,
             "arxiv": arxiv,
             "inspire": f"https://inspirehep.net/literature/{m['control_number']}",
@@ -198,7 +199,8 @@ def crossref(doi):
         return None
     m = d["message"]
     names = [" ".join(x for x in (a.get("given"), a.get("family")) if x) or a.get("name", "") for a in m.get("author", [])]
-    year = (m.get("issued", {}).get("date-parts") or [[None]])[0][0]
+    parts = (m.get("issued", {}).get("date-parts") or [[None]])[0]
+    year = parts[0]
     venue = (m.get("container-title") or [m.get("publisher", "")])[0]  # books have no container
     if m.get("volume"):
         venue += f" {m['volume']}"
@@ -207,6 +209,7 @@ def crossref(doi):
     title = re.sub(r"<[^>]+>", "", html.unescape((m.get("title") or [""])[0]))  # Crossref titles carry JATS tags
     return {"title": title, "author_names": names,
             "author_count": len(names), "collaboration": "", "venue": html.unescape(venue.strip()), "year": year,
+            "published": "-".join(f"{p:02d}" for p in parts) if year else None,
             "doi": doi, "arxiv": None, "inspire": None, "type": CROSSREF_TYPES.get(m.get("type"), "other"),
             "confirmed_by": "Crossref"}
 
@@ -222,7 +225,8 @@ def datacite(doi):
     kind = a["types"].get("resourceTypeGeneral", "")
     return {"title": a["titles"][0]["title"], "author_names": names, "author_count": len(names),
             "collaboration": "", "venue": f"arXiv:{arxiv}" if arxiv else jacow_venue(doi) or a.get("publisher", ""),
-            "year": a.get("publicationYear"), "doi": doi, "arxiv": arxiv, "inspire": None,
+            "year": a.get("publicationYear"), "doi": doi,
+            "published": next((d["date"][:10] for d in a.get("dates", []) if d.get("dateType") == "Issued"), None), "arxiv": arxiv, "inspire": None,
             "type": "preprint" if arxiv else DATACITE_TYPES.get(kind, "report"),
             "confirmed_by": "DataCite"}
 
@@ -293,10 +297,11 @@ def publications():
         cat = "collaboration" if r["author_count"] > CONFIG["collaboration_min_authors"] else r["type"]
         cat = CONFIG.get("publications_category", {}).get(r.get("doi"), cat)
         out.append({"title": r["title"], "authors": fmt_authors(r["author_names"]), "venue": r["venue"],
-                    "year": r["year"], "category": cat, "collaboration": r["collaboration"] or None,
+                    "year": r["year"], "published": r.get("published"), "category": cat, "collaboration": r["collaboration"] or None,
                     "doi": r.get("doi"), "arxiv": r.get("arxiv"), "inspire": r.get("inspire"),
                     "url": r.get("url"), "confirmed_by": r["confirmed_by"]})
-    out.sort(key=lambda r: (-(r["year"] or 0), r["title"]))
+    out.sort(key=lambda r: r["title"])
+    out.sort(key=lambda r: str(r["published"] or r["year"] or ""), reverse=True)  # latest first; year-only dates last in their year
     dump("publications.yml", out)
     dump("publications_review.yml", review)
 
