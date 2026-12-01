@@ -27,4 +27,4 @@ git commit -am "data: refresh" && git push   # GitHub Actions renders and deploy
 ```
 
 An item reaches the page only when a database confirms it: INSPIRE, Crossref or DataCite (with the owner in the author list), CERN Indico (owner as speaker), or a resolving URL in an `*_extra.yml` file.
-Papers with more than `collaboration_min_authors` authors are listed as collaboration papers.
+Papers with more than `collaboration_min_authors` authors are listed as collaboration papers, unless `publications_category` in `data/config.yml` sets their category by DOI.
