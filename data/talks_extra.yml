@@ -1,4 +1,9 @@
 # Talks not on CERN Indico. Each needs a public URL (event page or slides); it must resolve.
+- date: 2026-12-02
+  title: "AI for particle accelerators: from silos to a European strategy"
+  event: GDR SCIPAC and RIF annual meeting
+  location: GANIL, Caen
+  url: https://indico.ijclab.in2p3.fr/event/14171/contributions/43897/
 - date: 2026-11-27
   title: "Who inflated the gain? The AISSAI'26 accelerator data hackathon"
   event: AI for Meta Science
