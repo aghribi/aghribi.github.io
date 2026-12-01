@@ -16,9 +16,28 @@
   collaboration: null
   doi: 10.18429/jacow-srf2025-mob06
   arxiv: null
-  inspire: null
+  inspire: https://inspirehep.net/literature/3221954
   url: null
-  confirmed_by: DataCite
+  confirmed_by: INSPIRE
+- title: 'ARTIFACT Network: Federated Infrastructures, Collaboration, and Roadmap for AI in Accelerator Science'
+  authors:
+  - name: Adnan Ghribi
+    me: true
+  - name: Sabrina Appel
+    me: false
+  - name: Erik Bründermann
+    me: false
+  - name: et al.
+    me: false
+  venue: EPJ RI 10, 46
+  year: 2026
+  category: collaboration
+  collaboration: null
+  doi: 10.1007/s41781-026-00198-z
+  arxiv: null
+  inspire: https://inspirehep.net/literature/3235768
+  url: null
+  confirmed_by: INSPIRE
 - title: Development of fault identification pipeline for SPIRAL2 LLRF data
   authors:
   - name: Charly Lassalle
@@ -36,10 +55,10 @@
   category: conference
   collaboration: null
   doi: 10.18429/jacow-srf2025-tup68
-  arxiv: null
-  inspire: null
+  arxiv: '2510.13421'
+  inspire: https://inspirehep.net/literature/3070080
   url: null
-  confirmed_by: DataCite
+  confirmed_by: INSPIRE
 - title: 'Editorial: Artificial Intelligence for Particle Accelerators'
   authors:
   - name: Adnan Ghribi
@@ -146,27 +165,6 @@
   doi: 10.1103/82xr-d9gc
   arxiv: '2502.01196'
   inspire: https://inspirehep.net/literature/2874841
-  url: null
-  confirmed_by: INSPIRE
-- title: Development of fault identification pipeline for SPIRAL2 LLRF data
-  authors:
-  - name: Charly Lassalle
-    me: false
-  - name: Patrick Bonnay
-    me: false
-  - name: Frédéric Bouly
-    me: false
-  - name: Marco Di Giacomo
-    me: false
-  - name: Adnan Ghribi
-    me: true
-  venue: arXiv:2510.13421
-  year: 2025
-  category: conference
-  collaboration: null
-  doi: null
-  arxiv: '2510.13421'
-  inspire: https://inspirehep.net/literature/3070080
   url: null
   confirmed_by: INSPIRE
 - title: Emittance tuning of the FCC-ee High Energy Booster ring
@@ -694,19 +692,6 @@
   inspire: null
   url: null
   confirmed_by: Crossref
-- title: A brief report on the first cooldown of SPIRAL2
-  authors:
-  - name: A. Ghribi
-    me: true
-  venue: Cold Facts, Cryogenic Society of America
-  year: 2018
-  category: other
-  collaboration: null
-  doi: null
-  arxiv: null
-  inspire: null
-  url: https://cold-facts.org/2018/05/02/a_brief_report_on_the_first_cooldown_of_spiral2/
-  confirmed_by: https://cold-facts.org/2018/05/02/a_brief_report_on_the_first_cooldown_of_spiral2/
 - title: 'Next generation sub-millimetre wave focal plane array coupling concepts: an ESA TRP project to develop multichroic focal plane pixels for future CMB polarisation experiments'
   authors:
   - name: N. Trappe
