@@ -774,6 +774,20 @@
   inspire: https://inspirehep.net/literature/1682446
   url: null
   confirmed_by: INSPIRE
+- title: A brief report on the first cooldown of SPIRAL2
+  authors:
+  - name: A. Ghribi
+    me: true
+  venue: Cold Facts, Cryogenic Society of America
+  year: 2018
+  published: '2018-05-02'
+  category: other
+  collaboration: null
+  doi: null
+  arxiv: null
+  inspire: null
+  url: https://cold-facts.org/2018/05/02/a_brief_report_on_the_first_cooldown_of_spiral2/
+  confirmed_by: https://cold-facts.org/2018/05/02/a_brief_report_on_the_first_cooldown_of_spiral2/
 - title: QUBIC - the Q&U Bolometric Interferometer for Cosmology
   authors:
   - name: Aniello Mennella

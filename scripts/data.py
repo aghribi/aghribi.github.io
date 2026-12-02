@@ -259,7 +259,7 @@ def publications():
                        "reason": "no DOI and not in INSPIRE"})
 
     for x in yaml.safe_load((DATA / "publications_extra.yml").read_text()) or []:
-        if not url_ok(x["url"]):
+        if x.get("check_url", True) and not url_ok(x["url"]):
             review.append({"title": x["title"], "url": x["url"], "reason": "extra entry URL does not resolve"})
             continue
         records.append({**x, "author_names": x.get("author_names", [CONFIG["display_name"]]),

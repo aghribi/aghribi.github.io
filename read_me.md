@@ -12,7 +12,7 @@
 | `*.qmd` | pages (Quarto website) |
 | `data/*.yml` | lists shown on the pages, built by `scripts/data.py` |
 | `data/config.yml` | identifiers (ORCID, INSPIRE, GitHub), local source paths, thresholds |
-| `data/*_extra.yml` | hand entries; each needs a public URL that resolves |
+| `data/*_extra.yml` | hand entries; each needs a public URL that resolves (`check_url: false` on a publication whose site blocks scripts) |
 | `data/talks_slides.yml` | slides URL per talk URL, shown as a link next to the talk |
 | `data/talks_exclude.yml` | Indico items that are meeting business, not talks |
 | `data/*_review.yml` | items no database confirmed; local only, git-ignored |

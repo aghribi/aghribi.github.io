@@ -67,8 +67,10 @@
 - title: A brief report on the first cooldown of SPIRAL2
   venue: Cold Facts, Cryogenic Society of America
   year: 2018
+  published: '2018-05-02'
   type: other
   url: https://cold-facts.org/2018/05/02/a_brief_report_on_the_first_cooldown_of_spiral2/
+  check_url: false  # site answers 403 to scripts
 - title: Method for determining a quality factor of an accelerating cavity of a particle accelerator
   venue: Patent US11606857B2 (also FR3087896B1, EP3644692A1)
   year: 2023
